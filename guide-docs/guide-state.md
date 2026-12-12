@@ -1,6 +1,6 @@
 # G.U.I.D.E. State: Module 2
 
-**Current stage:** Finish (Deploy) - staging and committing
+**Current stage:** Complete
 
 ## Stages completed
 - Start: read project code, created guide structure
@@ -8,6 +8,7 @@
 - Execution plan: wrote and got approval
 - Code generation plan: wrote and got approval
 - Code and test run: implemented 3 functions, all tests pass, student approved
+- Finish: staged files, key check passed, committed
 
-## Next stage
-Complete after commit.
+## Module 2 complete
+Committed as "Module 2: answers from the handbook" (eeb953c).

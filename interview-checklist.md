@@ -35,11 +35,17 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1:
+        The architecture has 4 runtime layers: the chat page, the FastAPI server main.py, handle handler.py validation, and call_gemini gemini_client.py.
+Keeping each layer separate lets the web UI and CLI share the exact same handle logic and isolates the Gemini.
 2.
 3.
-4.
-5.
+4. Module 1:
+        call_gemini makes 3 attempts with backoff of (1–4 seconds) via tenacity, then raises GeminiAPIError. handle catches it and returns a message with an error step and no usage field.
+5. Module 1:
+       Only message texts are sent to Gemini in call_gemini. employee_id, name, history, and image are never sent. API keys are loaded from .env and kept out of prompts or logs.
 6.
-7.
-8.
+7. Module 1:
+      each answer makes 1 AI call and call_gemini records duration and metadata (input tokens, output tokens, total tokens), which handle returns in steps and usage to display under the reply. Dollar cost is tracked in LangSmith.
+8. Module 1:
+     In Module 1, the LangSmith and GeminiAPIError were given, while call_gemini, handle, main.py and other files were built, with planning notes.

@@ -233,3 +233,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 1: the Gemini call\"."
 **Done:** Code written and tested. All unit tests pass (6 passed, 1 skipped). CLI test shows real token counts (44 input, 38 output, 82 total). check.py passes all 7 checks. Function uses inner retry wrapper to handle tenacity's RetryError and raise GeminiAPIError.
 **Decision:** Preparing for commit.
+
+## Finish, 2026-12-12T07:54:23Z
+**Student said:** (commit request in previous message)
+**Done:** Updated guide-state.md and audit.md. Staged all files (gemini_client.py plus 6 guide documents). Key check found no API keys. Committed with message "Module 1: the Gemini call" (commit 420fc9d).
+**Decision:** Module 1 complete.

@@ -38,18 +38,28 @@ For each question, write two or three sentences in your own words, with one real
 1. Module 1:
         The architecture has 4 runtime layers: the chat page, the FastAPI server main.py, handle handler.py validation, and call_gemini gemini_client.py.
 Keeping each layer separate lets the web UI and CLI share the exact same handle logic and isolates the Gemini.
+Module 3a:
+ The claims tool runs inside the MCP server instead of the main app so it can read the caller's ID from request metadata, keep each employee's claims private, and be tested on its own.
 2. Module 2:
 I check the rule IDs quoted in the reply against the handbook passages returned by the search to make sure the answer actually comes from the real rules. The system also filters out any rule IDs that weren't in the search results, so a made-up ID like FIN-099 never shows up as a source. Automated evals aren't in this version yet, so for now it also attaches a confidence level based on how well the cited rules matched.
-3.
+3. Module 3a:
+ The agent is not allowed to look up another employee's claims, which is enforced by giving the claims tool no input parameters at all and reading the caller's ID only from the desk's request metadata.
 4. Module 1:
         call_gemini makes 3 attempts with backoff of (1–4 seconds) via tenacity, then raises GeminiAPIError. handle catches it and returns a message with an error step and no usage field.
 5. Module 1:
        Only message texts are sent to Gemini in call_gemini. employee_id, name, history, and image are never sent. API keys are loaded from .env and kept out of prompts or logs.
+Module 3a:
+ Only the signed-in employee's own claims are sent to the model after filtering by the metadata caller ID, which is safe because no other employee's data is ever exposed and identity is never taken from the message.
 6. Module 2:
 The system mainly relies on ChromaDB vector similarity search to match user questions to handbook rules by meaning. It also uses a simple Python set with regex to quickly filter out any made-up rule IDs the model might mention. It also uses exponential backoff in call_gemini to retry failed API calls up to three times with a short growing wait so temporary glitches don't break the reply.
 7. Module 1:
       each answer makes 1 AI call and call_gemini records duration and metadata (input tokens, output tokens, total tokens), which handle returns in steps and usage to display under the reply. Dollar cost is tracked in LangSmith.
-8. Module 1:
+ Analyzed server.py:L46-105
+Module 3a:
+ The claims tool itself uses zero AI tokens and runs in milliseconds since it just reads and filters a CSV, with only a small overhead from starting a fresh MCP session per request.8. Module 1:
      In Module 1, the LangSmith and GeminiAPIError were given, while call_gemini, handle, main.py and other files were built, with planning notes.
 Module 2:
      We added build_index.py and handbook_search.py for ChromaDB search and filtering out fake rule ids, and updated handle to pass handbook passages to the model and return confidence scores.
+
+Module 3a:
+ I built the get_my_expense_claims tool inside the given MCP server to return only the authenticated employee's claims newest first, and verified it against the locked tests and checklist before tagging.
